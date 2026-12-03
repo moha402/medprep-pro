@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="color-scheme" content="light">
+    <meta name="theme-color" content="#1a2b4d">
+    <meta name="color-scheme" content="light">
+    <meta name="android-window-background" content="#1a2b4d">
+    <meta name="description" content="Professional Residency Exam Preparation Platform">
+    <meta name="keywords" content="residency exams, medical education, exam preparation, medical residency">
+    <title>MedPrep Pro | Residency Exam Preparation</title>
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+</head>
+<body>
+    <!-- Authentication Modals -->
+    <div id="authModal" class="modal">
+        <div class="modal-content auth-container">
+            <span class="close" tabindex="0" role="button" aria-label="Close modal">&times;</span>
+            <div class="auth-tabs">
+                <button class="tab-btn active" data-tab="login" id="loginTabBtn">Login</button>
+                <button class="tab-btn" data-tab="signup" id="signupTabBtn">Sign Up</button>
+            </div>
+            
+            <!-- Login Form -->
+            <div id="login" class="tab-content active">
+                <h2>Welcome Back, Doctor</h2>
+                <p class="subtitle">Access your residency exam preparation</p>
+                <form id="loginForm">
+                    <div class="input-group">
+                        <label for="loginEmail">Email Address</label>
+                        <input type="email" id="loginEmail" placeholder="your.email@hospital.org" required aria-describedby="loginEmailError">
+                        <span class="error" id="loginEmailError" aria-live="polite"></span>
+                    </div>
+                    <div class="input-group">
+                        <label for="loginPassword">Password</label>
+                        <div class="password-wrapper">
+                            <input type="password" id="loginPassword" placeholder="••••••••" required aria-describedby="loginPasswordError">
+                            <button type="button" class="toggle-password" aria-label="Show password" tabindex="-1">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                    <circle cx="12" cy="12" r="3"></circle>
+                                </svg>
+                            </button>
+                        </div>
+                        <span class="error" id="loginPasswordError" aria-live="polite"></span>
+                    </div>
+                    <div class="form-options">
+                        <label class="checkbox-container">
+                            <input type="checkbox" id="rememberMe">
+                            <span class="checkmark"></span>
+                            Remember me
+                        </label>
+                        <a href="#" id="forgotPassword" tabindex="0">Forgot password?</a>
+                    </div>
+                    <button type="submit" class="btn-primary w-100" id="loginSubmitBtn">Sign In</button>
+                </form>
+            </div>
+            
+            <!-- Signup Form -->
+            <div id="signup" class="tab-content">
+                <h2>Create Your Account</h2>
+                <p class="subtitle">Join thousands of residents preparing for exams</p>
+                <form id="signupForm">
+                    <div class="input-group">
+                        <label for="signupName">Full Name</label>
+                        <input type="text" id="signupName" placeholder="Dr. John Doe" required aria-describedby="signupNameError">
+                        <span class="error" id="signupNameError" aria-live="polite"></span>
+                    </div>
+                    <div class="input-group">
+                        <label for="signupEmail">Professional Email</label>
+                        <input type="email" id="signupEmail" placeholder="your.email@hospital.org" required aria-describedby="signupEmailError">
+                        <span class="error" id="signupEmailError" aria-live="polite"></span>
+                    </div>
+                    <div class="input-group">
+                        <label for="signupPassword">Password</label>
+                        <div class="password-wrapper">
+                            <input type="password" id="signupPassword" placeholder="••••••••" required minlength="8" aria-describedby="signupPasswordError passwordStrengthText">
+                            <button type="button" class="toggle-password" aria-label="Show password" tabindex="-1">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                    <circle cx="12" cy="12" r="3"></circle>
+                                </svg>
+                            </button>
+                        </div>
+                        <div class="password-strength-meter">
+                            <div class="strength-bar" id="passwordStrength"></div>
+                            <span class="strength-text" id="passwordStrengthText" aria-live="polite">Password strength: None</span>
+                        </div>
+                        <span class="error" id="signupPasswordError" aria-live="polite"></span>
+                    </div>
+                    <div class="input-group">
+                        <label for="confirmPassword">Confirm Password</label>
+                        <div class="password-wrapper">
+                            <input type="password" id="confirmPassword" placeholder="••••••••" required aria-describedby="confirmPasswordError">
+                            <button type="button" class="toggle-password" aria-label="Show password" tabindex="-1">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                    <circle cx="12" cy="12" r="3"></circle>
+                                </svg>
+                            </button>
+                        </div>
+                        <span class="error" id="confirmPasswordError" aria-live="polite"></span>
+                    </div>
+                    <div class="terms">
+                        <label class="checkbox-container">
+                            <input type="checkbox" id="termsCheck" required aria-describedby="termsError">
+                            <span class="checkmark"></span>
+                            I agree to the <a href="#" class="link">Terms of Service</a> and <a href="#" class="link">Privacy Policy</a>
+                        </label>
+                        <span class="error" id="termsError" aria-live="polite"></span>
+                    </div>
+                    <button type="submit" class="btn-primary w-100" id="signupSubmitBtn">Create Account</button>
+                </form>
+            </div>
+            
+            <div class="modal-footer">
+                <p id="switchToLogin">Already have an account? <a href="#" class="link switch-tab" data-tab="login">Sign in</a></p>
+                <p id="switchToSignup">New to MedPrep Pro? <a href="#" class="link switch-tab" data-tab="signup">Create account</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Session Timeout Warning Modal -->
+    <div id="sessionTimeoutModal" class="modal">
+        <div class="modal-content">
+            <div class="session-timeout-content">
+                <svg xmlns="http://www.w3.org/2000/svg" width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <polyline points="12 6 12 12 16 14"></polyline>
+                </svg>
+                <h3>Session About to Expire</h3>
+                <p>Your session will expire in <span id="timeoutCountdown">300</span> seconds due to inactivity.</p>
+                <div class="timeout-actions">
+                    <button id="stayLoggedInBtn" class="btn-primary">Stay Logged In</button>
+                    <button id="logoutNowBtn" class="btn-outline">Log Out Now</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main App Content -->
+    <div class="container">
+        <header class="app-header">
+            <div class="logo-container">
+                <div class="logo">
+                    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="#3498db" stroke-width="2"/>
+                        <path d="M2 17L12 22L22 17" stroke="#3498db" stroke-width="2"/>
+                        <path d="M2 12L12 17L22 12" stroke="#3498db" stroke-width="2"/>
+                    </svg>
+                    <h1>MedPrep Pro</h1>
+                </div>
+                <p class="tagline">Your Path to Medical Success</p>
+            </div>
+            
+            <div class="auth-section">
+                <button id="loginBtn" class="btn btn-outline" aria-label="Sign in to account">Sign In</button>
+                <div id="userMenu" class="user-menu" style="display:none;" aria-live="polite">
+                    <div class="user-info">
+                        <div class="user-avatar" id="userAvatar" aria-label="User avatar">JD</div>
+                        <div>
+                            <div class="user-name" id="userName">John Doe</div>
+                            <div class="user-email" id="userEmail">john.doe@hospital.org</div>
+                        </div>
+                    </div>
+                    <button id="logoutBtn" class="btn btn-ghost" aria-label="Sign out of account">Sign Out</button>
+                </div>
+            </div>
+        </header>
+
+        <main id="mainContent" style="display:none;">
+            <div class="dashboard-header">
+                <h2>Welcome back, <span id="greetingName">Doctor</span>!</h2>
+                <div class="stats-container">
+                    <div class="stat-card">
+                        <div class="stat-value" id="completedExams">0</div>
+                        <div class="stat-label">Exams Completed</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="studyHours">0</div>
+                        <div class="stat-label">Study Hours</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="accuracyRate">0%</div>
+                        <div class="stat-label">Accuracy Rate</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Emtiaz Pastpapers Dropdown Button -->
+            <button id="emtiazBtn" class="dropdown-btn emtiaz-btn" disabled aria-expanded="false" aria-controls="emtiazYearsContainer">
+                <div class="dropdown-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"></path>
+                    </svg>
+                </div>
+                <span class="dropdown-text">Emtiaz Pastpapers</span>
+                <div class="dropdown-arrow">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <polyline points="6 9 12 15 18 9"></polyline>
+                    </svg>
+                </div>
+            </button>
+
+            <!-- Emtiaz Year Buttons Container -->
+            <div id="emtiazYearsContainer" class="dropdown-content" role="region" aria-label="Emtiaz pastpaper years">
+                <a href="section10.html" class="year-btn" aria-label="Emtiaz 2016 pastpaper">
+                    <span class="year-number">2016</span>
+                    <span class="year-badge">Emtiaz</span>
+                </a>
+                <a href="section11.html" class="year-btn" aria-label="Emtiaz 2017 pastpaper">
+                    <span class="year-number">2017</span>
+                    <span class="year-badge">Emtiaz</span>
+                </a>
+                <a href="section12.html" class="year-btn" aria-label="Emtiaz 2018 pastpaper">
+                    <span class="year-number">2018</span>
+                    <span class="year-badge">Emtiaz</span>
+                </a>
+                <a href="section13.html" class="year-btn" aria-label="Emtiaz 2019 pastpaper">
+                    <span class="year-number">2019</span>
+                    <span class="year-badge">Emtiaz</span>
+                </a>
+                <a href="section14.html" class="year-btn" aria-label="Emtiaz 2020 pastpaper">
+                    <span class="year-number">2020</span>
+                    <span class="year-badge">Emtiaz</span>
+                </a>
+                <a href="section15.html" class="year-btn" aria-label="Emtiaz 2021 pastpaper">
+                    <span class="year-number">2021</span>
+                    <span class="year-badge">Emtiaz</span>
+                </a>
+                <a href="section16.html" class="year-btn" aria-label="Emtiaz 2022 pastpaper">
+                    <span class="year-number">2022</span>
+                    <span class="year-badge">Emtiaz</span>
+                </a>
+                <a href="section17.html" class="year-btn" aria-label="Emtiaz 2023 pastpaper">
+                    <span class="year-number">2023</span>
+                    <span class="year-badge">Emtiaz</span>
+                </a>
+                <a href="section18.html" class="year-btn" aria-label="Emtiaz 2024 pastpaper">
+                    <span class="year-number">2024</span>
+                    <span class="year-badge">Emtiaz</span>
+                </a>
+            </div>
+
+            <!-- Residency Pastpapers Dropdown Button -->
+            <button id="pastpapersBtn" class="dropdown-btn" disabled aria-expanded="false" aria-controls="yearsContainer">
+                <div class="dropdown-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+                        <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+                    </svg>
+                </div>
+                <span class="dropdown-text">Residency Pastpapers</span>
+                <div class="dropdown-arrow">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <polyline points="6 9 12 15 18 9"></polyline>
+                    </svg>
+                </div>
+            </button>
+
+            <!-- Year Buttons Container (Hidden by default) -->
+            <div id="yearsContainer" class="dropdown-content" role="region" aria-label="Residency pastpaper years">
+                <a href="section1.html" class="year-btn" aria-label="2016 pastpaper">
+                    <span class="year-number">2016</span>
+                    <span class="year-badge">Past Paper</span>
+                </a>
+                <a href="section2.html" class="year-btn" aria-label="2017 pastpaper">
+                    <span class="year-number">2017</span>
+                    <span class="year-badge">Past Paper</span>
+                </a>
+                <a href="section3.html" class="year-btn" aria-label="2018 pastpaper">
+                    <span class="year-number">2018</span>
+                    <span class="year-badge">Past Paper</span>
+                </a>
+                <a href="section4.html" class="year-btn" aria-label="2019 pastpaper">
+                    <span class="year-number">2019</span>
+                    <span class="year-badge">Past Paper</span>
+                </a>
+                <a href="section5.html" class="year-btn" aria-label="2020 pastpaper">
+                    <span class="year-number">2020</span>
+                    <span class="year-badge">Past Paper</span>
+                </a>
+                <a href="section6.html" class="year-btn" aria-label="2021 pastpaper">
+                    <span class="year-number">2021</span>
+                    <span class="year-badge">Past Paper</span>
+                </a>
+                <a href="section7.html" class="year-btn" aria-label="2022 pastpaper">
+                    <span class="year-number">2022</span>
+                    <span class="year-badge">Past Paper</span>
+                </a>
+                <a href="section8.html" class="year-btn" aria-label="2023 pastpaper">
+                    <span class="year-number">2023</span>
+                    <span class="year-badge">Past Paper</span>
+                </a>
+                <a href="section9.html" class="year-btn" aria-label="2024 pastpaper">
+                    <span class="year-number">2024</span>
+                    <span class="year-badge">Past Paper</span>
+                </a>
+
+                <a href="section10.html" class="year-btn" aria-label="2026 pastpaper">
+                    <span class="year-number">2026</span>
+                    <span class="year-badge">Past Paper</span>
+                </a>
+            </div>
+        </main>
+
+        <!-- Login Required Message -->
+        <div id="unauthenticatedView">
+            <div id="loginRequired" class="login-required">
+                <div class="login-required-content">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <path d="M12 15v-3M12 8h.01M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z"></path>
+                    </svg>
+                    <h3>Please Sign In</h3>
+                    <p>To access exam materials and past papers, please sign in to your account.</p>
+                    <button id="loginRequiredBtn" class="btn-primary">Sign In Now</button>
+                </div>
+            </div>
+
+            <div id="loadingState" class="loading-state">
+                <div class="spinner"></div>
+                <p>Authenticating your credentials...</p>
+            </div>
+        </div>
+
+        <!-- Footer Modal/Content Sections -->
+        <div id="aboutModal" class="footer-modal">
+            <div class="footer-modal-content">
+                <span class="footer-modal-close">&times;</span>
+                <div class="footer-modal-header">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <line x1="12" y1="16" x2="12" y2="12"></line>
+                        <circle cx="12" cy="8" r="1"></circle>
+                    </svg>
+                    <h2>About MedPrep Pro</h2>
+                </div>
+                <div class="footer-modal-body">
+                    <div class="about-section">
+                        <h3>📚 Your Ultimate Residency Exam Preparation Platform</h3>
+                        <p>MedPrep Pro is a comprehensive exam preparation platform designed specifically for medical residents preparing for their residency examinations. Founded in 2026, we've helped thousands of doctors successfully pass their specialty boards.</p>
+                        
+                        <div class="feature-grid">
+                            <div class="feature-item">
+                                <div class="feature-icon">📋</div>
+                                <h4>10+ Years of Past Papers</h4>
+                                <p>Access complete past papers from 2016-2024 with detailed explanations</p>
+                            </div>
+                            <div class="feature-item">
+                                <div class="feature-icon">📊</div>
+                                <h4>Performance Analytics</h4>
+                                <p>Track your progress with detailed statistics and performance metrics</p>
+                            </div>
+                            <div class="feature-item">
+                                <div class="feature-icon">🎯</div>
+                                <h4>Specialty Specific</h4>
+                                <p>Content tailored for Emtiaz and various residency programs</p>
+                            </div>
+                            <div class="feature-item">
+                                <div class="feature-icon">⚡</div>
+                                <h4>Mobile Optimized</h4>
+                                <p>Study anytime, anywhere on any device</p>
+                            </div>
+                        </div>
+
+                        <div class="stats-showcase">
+                            <div class="stat-item">
+                                <div class="stat-number">10,000+</div>
+                                <div class="stat-label">Active Users</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-number">50,000+</div>
+                                <div class="stat-label">Questions Solved</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-number">95%</div>
+                                <div class="stat-label">Pass Rate</div>
+                            </div>
+                        </div>
+
+                        <div class="mission-statement">
+                            <h3>🎓 Our Mission</h3>
+                            <p>To empower medical residents with the tools and resources they need to excel in their residency examinations and become exceptional physicians. We believe in accessible, high-quality medical education for all.</p>
+                        </div>
+
+                        <div class="version-info">
+                            <span class="version-badge">Version 2.0.0</span>
+                            <span class="release-date">Released February 2026</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="contactModal" class="footer-modal">
+            <div class="footer-modal-content">
+                <span class="footer-modal-close">&times;</span>
+                <div class="footer-modal-header">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2">
+                        <path d="M22 16.92v3a1.999 1.999 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.362 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.574 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                    </svg>
+                    <h2>Contact Us</h2>
+                </div>
+                <div class="footer-modal-body">
+                    <div class="contact-section">
+                        <p class="contact-intro">Have questions, feedback, or need support? We're here to help!</p>
+                        
+                        <div class="contact-card">
+                            <div class="contact-icon">📧</div>
+                            <div class="contact-details">
+                                <h3>Developer Contact</h3>
+                                <a href="mailto:developer@medpreppro.com" class="contact-email">developer@medpreppro.com</a>
+                                <p class="contact-note">Direct line to our lead developer - expect a response within 24 hours</p>
+                            </div>
+                        </div>
+
+                        <div class="contact-card">
+                            <div class="contact-icon">📬</div>
+                            <div class="contact-details">
+                                <h3>Support Team</h3>
+                                <a href="mailto:support@medpreppro.com" class="contact-email">support@medpreppro.com</a>
+                                <p class="contact-note">For technical issues, account problems, and general inquiries</p>
+                            </div>
+                        </div>
+
+                        <div class="contact-card">
+                            <div class="contact-icon">📝</div>
+                            <div class="contact-details">
+                                <h3>Feedback & Suggestions</h3>
+                                <a href="mailto:feedback@medpreppro.com" class="contact-email">feedback@medpreppro.com</a>
+                                <p class="contact-note">Help us improve MedPrep Pro - we read every suggestion</p>
+                            </div>
+                        </div>
+
+                        <div class="response-time">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <polyline points="12 6 12 12 16 14"></polyline>
+                            </svg>
+                            <span>Average response time: <strong>&lt; 24 hours</strong></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="privacyModal" class="footer-modal">
+            <div class="footer-modal-content">
+                <span class="footer-modal-close">&times;</span>
+                <div class="footer-modal-header">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2">
+                        <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                        <line x1="3" y1="9" x2="21" y2="9"></line>
+                        <line x1="9" y1="21" x2="9" y2="9"></line>
+                    </svg>
+                    <h2>Privacy Policy</h2>
+                </div>
+                <div class="footer-modal-body privacy-policy">
+                    <div class="policy-section">
+                        <h3>📌 Introduction</h3>
+                        <p>At MedPrep Pro, we take your privacy seriously. This policy describes how we collect, use, and protect your personal information.</p>
+                    </div>
+
+                    <div class="policy-section">
+                        <h3>🔐 Data Collection</h3>
+                        <ul>
+                            <li><strong>Account Information:</strong> Name, email address, and professional credentials</li>
+                            <li><strong>Usage Data:</strong> Exam attempts, performance metrics, and study patterns</li>
+                            <li><strong>Device Information:</strong> Browser type, device type, and operating system</li>
+                        </ul>
+                    </div>
+
+                    <div class="policy-section">
+                        <h3>💾 How We Use Your Data</h3>
+                        <ul>
+                            <li>Personalize your learning experience</li>
+                            <li>Track your progress and generate performance analytics</li>
+                            <li>Improve our question bank and content</li>
+                            <li>Communicate important updates and new features</li>
+                        </ul>
+                    </div>
+
+                    <div class="policy-section">
+                        <h3>🛡️ Data Protection</h3>
+                        <p>We use industry-standard encryption and security measures to protect your information. Your password is always hashed and never stored in plain text.</p>
+                    </div>
+
+                    <div class="policy-section">
+                        <h3>🤝 Third-Party Sharing</h3>
+                        <p>We never sell your personal data. We only share anonymized, aggregated data with educational partners to improve medical education.</p>
+                    </div>
+
+                    <div class="policy-footer">
+                        <p>Last updated: January 15, 2026</p>
+                        <p>For privacy-related inquiries, contact: <a href="mailto:privacy@medpreppro.com">privacy@medpreppro.com</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="termsModal" class="footer-modal">
+            <div class="footer-modal-content">
+                <span class="footer-modal-close">&times;</span>
+                <div class="footer-modal-header">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                    </svg>
+                    <h2>Terms of Service</h2>
+                </div>
+                <div class="footer-modal-body terms-of-service">
+                    <div class="terms-section">
+                        <h3>📋 Acceptance of Terms</h3>
+                        <p>By accessing and using MedPrep Pro, you agree to be bound by these Terms of Service and all applicable laws and regulations.</p>
+                    </div>
+
+                    <div class="terms-section">
+                        <h3>👥 User Accounts</h3>
+                        <ul>
+                            <li>You must be a medical student or resident to use this service</li>
+                            <li>You are responsible for maintaining the confidentiality of your account</li>
+                            <li>One account per user - sharing accounts is prohibited</li>
+                            <li>You must provide accurate and complete information</li>
+                        </ul>
+                    </div>
+
+                    <div class="terms-section">
+                        <h3>📚 Content Usage</h3>
+                        <ul>
+                            <li>All exam content is for personal educational use only</li>
+                            <li>Redistribution or sharing of questions/answers is strictly prohibited</li>
+                            <li>Content may not be used for commercial purposes</li>
+                            <li>We reserve the right to update or modify content at any time</li>
+                        </ul>
+                    </div>
+
+                    <div class="terms-section">
+                        <h3>⚖️ User Conduct</h3>
+                        <ul>
+                            <li>No unauthorized access or hacking attempts</li>
+                            <li>No posting of inappropriate or harmful content</li>
+                            <li>No attempts to circumvent our assessment systems</li>
+                            <li>Respect intellectual property rights</li>
+                        </ul>
+                    </div>
+
+                    <div class="terms-section">
+                        <h3>💰 Payments & Refunds</h3>
+                        <ul>
+                            <li>Subscription fees are non-refundable unless required by law</li>
+                            <li>We may modify pricing with 30 days notice</li>
+                            <li>Free trial terms are specified at signup</li>
+                        </ul>
+                    </div>
+
+                    <div class="terms-section">
+                        <h3>⚠️ Termination</h3>
+                        <p>We reserve the right to suspend or terminate accounts that violate these terms without notice. You may delete your account at any time.</p>
+                    </div>
+
+                    <div class="terms-footer">
+                        <p>By using MedPrep Pro, you acknowledge that you have read, understood, and agree to these Terms of Service.</p>
+                        <p class="effective-date">Effective Date: January 1, 2026</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer class="app-footer">
+            <p>&copy; 2026 MedPrep Pro. All rights reserved.</p>
+            <div class="footer-links">
+                <a href="#" id="aboutLink" class="footer-link" tabindex="0">About</a>
+                <a href="#" id="contactLink" class="footer-link" tabindex="0">Contact</a>
+                <a href="#" id="privacyLink" class="footer-link" tabindex="0">Privacy Policy</a>
+                <a href="#" id="termsLink" class="footer-link" tabindex="0">Terms of Service</a>
+            </div>
+        </footer>
+    </div>
+
+    <script src="auth.js"></script>
+  
+</body>
+</html>

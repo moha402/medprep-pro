@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2020 first session</title>
+  <link rel="stylesheet" href="styles2.css">
+  <style>
+    /* ========== MEDICAL ASSISTANT STYLES ========== */
+    .medical-assistant-container {
+      margin: 20px 0;
+      text-align: center;
+    }
+
+    .medical-assistant-btn {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      border: none;
+      padding: 15px 30px;
+      border-radius: 25px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      margin: 10px 0;
+      box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+      transition: all 0.3s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .medical-assistant-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+      background: linear-gradient(135deg, #5568d3 0%, #663a91 100%);
+    }
+
+    .medical-assistant-btn:active {
+      transform: translateY(0);
+    }
+
+    .medical-assistant-btn i {
+      font-size: 20px;
+    }
+
+    .medical-assistant-btn .icon {
+      font-size: 24px;
+    }
+
+    /* Medical Assistant Modal */
+    .medical-modal {
+      display: none;
+      position: fixed;
+      z-index: 10000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.7);
+      overflow-y: auto;
+    }
+
+    .medical-modal-content {
+      background-color: #fefefe;
+      margin: 30px auto;
+      padding: 30px;
+      border: 1px solid #888;
+      width: 90%;
+      max-width: 700px;
+      border-radius: 15px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+      max-height: 85vh;
+      overflow-y: auto;
+    }
+
+    .medical-modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      padding-bottom: 15px;
+      border-bottom: 2px solid #667eea;
+    }
+
+    .close-medical-modal {
+      color: #aaa;
+      font-size: 32px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: color 0.3s;
+    }
+
+    .close-medical-modal:hover {
+      color: #333;
+    }
+
+    .medical-assistant-input {
+      margin: 20px 0;
+    }
+
+    .medical-input {
+      width: 100%;
+      padding: 15px;
+      border: 2px solid #ddd;
+      border-radius: 10px;
+      font-size: 16px;
+      font-family: Arial, sans-serif;
+      margin-bottom: 10px;
+      box-sizing: border-box;
+      transition: border-color 0.3s;
+    }
+
+    .medical-input:focus {
+      outline: none;
+      border-color: #667eea;
+      box-shadow: 0 0 10px rgba(102, 126, 234, 0.3);
+    }
+
+    .ask-medical-btn {
+      background: linear-gradient(135deg, #27ae60 0%, #219653 100%);
+      color: white;
+      border: none;
+      padding: 12px 25px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: bold;
+      width: 100%;
+      transition: all 0.3s;
+    }
+
+    .ask-medical-btn:hover {
+      background: linear-gradient(135deg, #2ecc71 0%, #28b463 100%);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 15px rgba(39, 174, 96, 0.4);
+    }
+
+    .ask-medical-btn:disabled {
+      background: #ccc;
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
+    }
+
+    .medical-response-container {
+      margin-top: 25px;
+      padding: 20px;
+      background: #f8f9fa;
+      border-radius: 10px;
+      min-height: 100px;
+      border: 1px solid #e0e0e0;
+    }
+
+    .medical-response h3 {
+      color: #2c3e50;
+      margin-top: 0;
+      font-size: 18px;
+    }
+
+    .ai-explanation {
+      background: #e8f4fc;
+      padding: 15px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      border-left: 4px solid #3498db;
+    }
+
+    .ai-explanation h4 {
+      color: #2980b9;
+      margin-top: 0;
+      font-size: 16px;
+    }
+
+    .pubmed-results {
+      background: #f8f9fa;
+      padding: 15px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+    }
+
+    .pubmed-results h4 {
+      color: #2c3e50;
+      margin-top: 0;
+      font-size: 16px;
+    }
+
+    .pubmed-article {
+      background: white;
+      padding: 12px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+      border: 1px solid #e0e0e0;
+    }
+
+    .pubmed-article h5 {
+      color: #2c3e50;
+      margin: 0 0 5px 0;
+      font-size: 14px;
+    }
+
+    .pubmed-article p {
+      margin: 5px 0;
+      font-size: 13px;
+      color: #666;
+    }
+
+    .pubmed-link {
+      color: #3498db;
+      text-decoration: none;
+      font-weight: bold;
+      display: inline-block;
+      margin-top: 5px;
+    }
+
+    .pubmed-link:hover {
+      text-decoration: underline;
+    }
+
+    .medical-disclaimer {
+      background: #fff3cd;
+      border-left: 4px solid #ffc107;
+      padding: 15px;
+      margin-top: 20px;
+      border-radius: 5px;
+    }
+
+    .medical-disclaimer h4 {
+      color: #856404;
+      margin-top: 0;
+      font-size: 16px;
+    }
+
+    .medical-disclaimer p {
+      color: #856404;
+      font-size: 13px;
+      line-height: 1.6;
+      margin: 5px 0;
+    }
+
+    .medical-loader {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(255, 255, 255, 0.95);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      z-index: 99999;
+      font-family: Arial, sans-serif;
+    }
+
+    .medical-spinner {
+      border: 5px solid #f3f3f3;
+      border-top: 5px solid #667eea;
+      border-radius: 50%;
+      width: 60px;
+      height: 60px;
+      animation: spin 1s linear infinite;
+      margin-bottom: 20px;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .medical-loader p {
+      font-size: 16px;
+      color: #333;
+      margin: 10px 0;
+    }
+
+    .medical-loader .subtext {
+      font-size: 13px;
+      color: #666;
+    }
+
+    .quick-question-btn {
+      background: #f0f0f0;
+      border: 1px solid #ddd;
+      padding: 8px 15px;
+      border-radius: 20px;
+      margin: 5px;
+      cursor: pointer;
+      font-size: 13px;
+      transition: all 0.3s;
+    }
+
+    .quick-question-btn:hover {
+      background: #e0e0e0;
+      border-color: #667eea;
+    }
+
+    .quick-questions-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 15px 0;
+      justify-content: center;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+      .medical-modal-content {
+        margin: 20px auto;
+        padding: 20px;
+        width: 95%;
+      }
+
+      .medical-assistant-btn {
+        width: 100%;
+        justify-content: center;
+      }
+
+      .quick-questions-container {
+        flex-direction: column;
+        align-items: center;
+      }
+    }
+    
+    /* ========== CRITICAL FIXES: Prevent Answer Cutoff ========== */
+    .medical-modal-content {
+      max-height: 95vh !important; /* Increased from 85vh */
+      height: auto !important;
+      min-height: 50vh !important; /* Minimum height for short answers */
+    }
+    
+    .medical-response,
+    .medical-response-container {
+      height: auto !important;
+      min-height: 200px !important; /* Minimum height for AI response */
+      max-height: none !important;
+      overflow: visible !important;
+      padding: 0 !important; /* Remove conflicting padding */
+      margin: 0 !important;
+    }
+    
+    .ai-answer {
+      height: auto !important;
+      max-height: none !important;
+      overflow: visible !important;
+    }
+    
+    /* Better scrollbar styling for long content */
+    .medical-modal-content::-webkit-scrollbar {
+      width: 10px;
+    }
+    
+    .medical-modal-content::-webkit-scrollbar-track {
+      background: #f1f1f1;
+      border-radius: 5px;
+    }
+    
+    .medical-modal-content::-webkit-scrollbar-thumb {
+      background: #888;
+      border-radius: 5px;
+      border: 2px solid #f1f1f1;
+    }
+    
+    .medical-modal-content::-webkit-scrollbar-thumb:hover {
+      background: #555;
+    }
+    
+    /* Firefox scrollbar */
+    .medical-modal-content {
+      scrollbar-width: thin;
+      scrollbar-color: #888 #f1f1f1;
+    }
+    
+    /* Ensure modal content can scroll properly */
+    .medical-modal {
+      overflow: hidden !important;
+    }
+    
+    .medical-modal-content {
+      overflow-y: auto !important;
+      overflow-x: hidden !important;
+    }
+    
+    /* Responsive fixes for mobile */
+    @media (max-width: 600px) {
+      .medical-modal-content {
+        max-height: 90vh !important;
+        padding: 20px !important;
+      }
+      
+      .medical-response h3 {
+        font-size: 16px !important;
+      }
+      
+      .ai-answer {
+        padding: 15px !important;
+      }
+      
+      .medical-disclaimer {
+        padding: 15px !important;
+        font-size: 12px !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>2020 1st</h1>
+    
+    <div class="search-bar-container">
+      <form id="question-search-form" style="display: none;">
+        <input type="text" id="question-search-input" class="search-bar-input" placeholder="Enter question number">
+        <button type="submit" class="search-bar-button">Go</button>
+      </form>
+    </div>
+    
+    <p id="quiz-explanation">This quiz contains 100 questions. Each question will have multiple-choice options, and you need to select the correct one. You have 2 hours to complete all the questions and you can pause or resume the time if you need more time to study about the topic. Good luck!</p>
+    
+    <button id="start-btn">Start Quiz</button>
+
+    <!-- Medical Assistant Button - Visible throughout quiz -->
+    <div class="medical-assistant-container" style="display: none;">
+      <button id="medical-assistant-btn" class="medical-assistant-btn">
+        <span class="icon">🩺</span> Ask Medical Assistant
+      </button>
+    </div>
+    
+    <!-- Question container with checkbox and text -->
+    <div id="question-container" class="question-container"></div>
+
+    <div id="options"></div>
+    <div id="explanation"></div>
+    <div id="image-container"></div>
+    <div id="timer-container" style="display: none;">
+      <p>Time Remaining: <span id="timer">00:00</span></p>
+    </div>
+    
+    <button id="next-btn" style="display: none;">Next</button>
+    <button id="finish-btn" style="display: none;">Finish</button>
+    <button id="toggle-timer-btn" style="display: none;">Pause Timer</button> 
+    
+    <div id="result"></div>
+    <button id="try-again-btn" style="display: none;">Try Again</button>
+  </div>
+  
+  <!-- Sidebar -->
+  <div id="sidebar" class="sidebar">
+    <button id="toggle-sidebar-btn" class="toggle-sidebar-btn" style="display: none;">marked Q</button>
+    <ul id="marked-questions-list">
+      <!-- Dynamically filled with marked questions -->
+    </ul>
+  </div>
+
+  <!-- Medical Assistant Modal -->
+  <div id="medical-modal" class="medical-modal">
+    <div class="medical-modal-content">
+      <div class="medical-modal-header">
+        <h2>🩺 Medical Assistant</h2>
+        <span class="close-medical-modal">&times;</span>
+      </div>
+      
+      <div class="medical-assistant-input">
+        <input 
+          type="text" 
+          id="medical-question" 
+          class="medical-input"
+          placeholder="Ask a medical question (e.g., What is atrial fibrillation?)"
+          autocomplete="off"
+        >
+        <button id="ask-medical-btn" class="ask-medical-btn">Ask Medical Question</button>
+      </div>
+
+      <div class="quick-questions-container">
+        <button class="quick-question-btn" data-question="What is this condition?">What is this?</button>
+        <button class="quick-question-btn" data-question="What are the causes?">Causes?</button>
+        <button class="quick-question-btn" data-question="What is the treatment?">Treatment?</button>
+        <button class="quick-question-btn" data-question="What are the symptoms?">Symptoms?</button>
+      </div>
+
+      <div id="medical-response" class="medical-response-container">
+        <p style="color: #666; text-align: center;">
+          Ask a medical question to get evidence-based information and AI explanations.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Medical Loader -->
+  <div id="medical-loader" class="medical-loader" style="display: none;">
+    <div class="medical-spinner"></div>
+    <p>Searching medical databases...</p>
+    <p class="subtext">PubMed • Clinical Research • AI Analysis</p>
+  </div>
+
+  <!-- Load scripts -->
+  <script src="medical-assistant.js"></script>
+  <script src="script7.js"></script>
+</body>
+</html>

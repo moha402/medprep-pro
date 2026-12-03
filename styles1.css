@@ -1,0 +1,74 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+  /* Set the background image */
+            background-image: url(https://i.postimg.cc/kGxzJgYn/black-stethoscope-6861ebwkneen4bdf-1-1.jpg);
+            /* Adjust background properties as needed */
+            background-size: 105% 100%;
+            height: 760px;
+            background-repeat: no-repeat;
+            background-position: center;
+            position: relative;
+}
+/* styles.css */
+
+:root {
+    /* Define custom properties for app design */
+    --app-background: #ffffff; /* Default app background color */
+    --font-size: 18px; /* Default font size */
+    --font-color: #000000; /* Default font color */
+    --app-width: 800px; /* Default app width */
+    --app-height: auto; /* Default app height */
+}
+
+/* Apply custom properties to elements */
+body {
+    background-color: #b8fcea;
+    font-size: var(--font-size);
+    color: var(--font-color);
+}
+
+/* Additional styles as needed */
+
+
+.container {
+    max-width: 800px; /* Change to desired width */
+    margin: 20px auto; /* Adjust margins as needed */
+    padding: 20px; /* Adjust padding as needed */
+    text-align: center;
+}
+
+h1 {
+    text-align: center;
+}
+
+
+/* styles.css */
+
+.subsection-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* Align items horizontally */
+}
+
+.subsection-btn {
+    margin-bottom: 20px; /* Increase the space between subsection buttons */
+  padding: 12px 20px; /* Keep padding unchanged */
+    border: 4px solid #ccc;
+    border-radius: 10px;
+    cursor: pointer;
+    background-color: #1bfa02;
+  width: 200px; /* Change the width of the subsection buttons */
+    /* Adjust other styles as needed */
+}
+
+.subsection-btn:hover {
+    background-color: #dae3da;
+}
+
+.subsection-img {
+    margin-right: 0px; /* Adjust this value as needed to increase or decrease the space */
+   margin-bottom: 20px; /* Increase the space between subsection buttons */
+  width: 260px; /* Change the width of the subsection buttons */
+}
