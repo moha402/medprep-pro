@@ -3,17 +3,65 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>2022</title>
+    <title>2022 — Exam Sessions</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles1.css">
 </head>
 <body>
-    <div class="container">
-        <h1>2022</h1>
-         <div class="subsection-container">
-            <a href="2022 first session.html"><img class="subsection-img" src="images/Image (31).png" alt="2022 first session"></a>
-            <a href="2022 2nd session.html"><img class="subsection-img" src="images/Image (4).png" alt="2022 second session"></a>
-            <!-- Add more subsection buttons for Section 1 as needed -->
-        </div>
-    </div>
+    <main class="container">
+
+        <header class="app-header">
+            <div class="logo-badge" aria-hidden="true">🩺</div>
+            <p class="overline">Exam Archive</p>
+            <h1>2022</h1>
+            <p class="tagline">Select a session to open its papers</p>
+        </header>
+
+        <nav class="subsection-container" aria-label="2022 sessions">
+
+            <a class="subsection-btn" href="2022 first session.html">
+                <span class="btn-num" aria-hidden="true">01</span>
+                <span class="btn-text">
+                    <span class="btn-title">First Session</span>
+                    <span class="btn-sub">2022 exam papers</span>
+                </span>
+                <span class="btn-arrow" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+                </span>
+            </a>
+
+            <a class="subsection-btn" href="2022 second session.html">
+                <span class="btn-num" aria-hidden="true">02</span>
+                <span class="btn-text">
+                    <span class="btn-title">Second Session</span>
+                    <span class="btn-sub">2022 exam papers</span>
+                </span>
+                <span class="btn-arrow" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+                </span>
+            </a>
+
+            <!-- Add more sessions by copying this template:
+            <a class="subsection-btn" href="2022 third session.html">
+                <span class="btn-num" aria-hidden="true">03</span>
+                <span class="btn-text">
+                    <span class="btn-title">Third Session</span>
+                    <span class="btn-sub">2022 exam papers</span>
+                </span>
+                <span class="btn-arrow" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+                </span>
+            </a>
+            -->
+
+        </nav>
+
+        <!-- Change href to your home / years page filename -->
+        <a class="back-link" href="index.html">← Back to all years</a>
+
+        <footer class="app-footer">Good luck with your preparation 🍀</footer>
+    </main>
 </body>
 </html>
