@@ -1,74 +1,305 @@
-body {
-    font-family: Arial, sans-serif;
-    margin: 0;
-    padding: 0;
-  /* Set the background image */
-            background-image: url(https://i.postimg.cc/kGxzJgYn/black-stethoscope-6861ebwkneen4bdf-1-1.jpg);
-            /* Adjust background properties as needed */
-            background-size: 105% 100%;
-            height: 760px;
-            background-repeat: no-repeat;
-            background-position: center;
-            position: relative;
-}
-/* styles.css */
-
+/* ============================================================
+   Design tokens — re-theme everything from here
+   ============================================================ */
 :root {
-    /* Define custom properties for app design */
-    --app-background: #ffffff; /* Default app background color */
-    --font-size: 18px; /* Default font size */
-    --font-color: #000000; /* Default font color */
-    --app-width: 800px; /* Default app width */
-    --app-height: auto; /* Default app height */
+    --green-300: #6ee7b7;
+    --green-400: #34d399;
+    --green-500: #10b981;
+    --green-600: #059669;
+    --green-700: #047857;
+
+    --ink:     #eafff5;
+    --ink-dim: rgba(234, 255, 245, 0.72);
+
+    --glass-bg:     rgba(4, 32, 24, 0.58);
+    --glass-border: rgba(167, 243, 208, 0.22);
+
+    --radius-lg: 24px;
+    --radius-md: 16px;
+
+    --font-size: 18px;
+    --app-width: 800px;
+
+    --speed: 0.35s;
+    --ease:  cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Apply custom properties to elements */
+* { box-sizing: border-box; }
+
+::selection { background: var(--green-500); color: #04211a; }
+
+/* ============================================================
+   Background — your stethoscope photo + green atmosphere layer
+   ============================================================ */
 body {
-    background-color: #b8fcea;
+    margin: 0;
+    min-height: 100vh;
+    font-family: "Poppins", "Segoe UI", Arial, sans-serif;
     font-size: var(--font-size);
-    color: var(--font-color);
+    color: var(--ink);
+    background: #041f18
+        url("https://i.postimg.cc/kGxzJgYn/black-stethoscope-6861ebwkneen4bdf-1-1.jpg")
+        center / cover no-repeat fixed;
 }
 
-/* Additional styles as needed */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background:
+        radial-gradient(900px 500px at 15% -10%, rgba(16, 185, 129, 0.28), transparent 60%),
+        radial-gradient(800px 520px at 110% 110%, rgba(6, 95, 70, 0.45), transparent 60%),
+        linear-gradient(160deg, rgba(2, 24, 18, 0.80), rgba(3, 38, 28, 0.55));
+}
 
-
+/* ============================================================
+   Glass container
+   ============================================================ */
 .container {
-    max-width: 800px; /* Change to desired width */
-    margin: 20px auto; /* Adjust margins as needed */
-    padding: 20px; /* Adjust padding as needed */
+    position: relative;
+    max-width: var(--app-width);
+    margin: 40px auto;
+    padding: 36px 34px 26px;
     text-align: center;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-lg);
+    backdrop-filter: blur(14px) saturate(1.2);
+    -webkit-backdrop-filter: blur(14px) saturate(1.2);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45),
+                inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    animation: fade-up 0.6s var(--ease) both;
+}
+
+/* ============================================================
+   Header
+   ============================================================ */
+.logo-badge {
+    width: 64px;
+    height: 64px;
+    margin: 0 auto 14px;
+    display: grid;
+    place-items: center;
+    font-size: 30px;
+    border-radius: 50%;
+    background: linear-gradient(145deg, var(--green-500), var(--green-700));
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    animation: breathe 3.2s ease-in-out infinite;
+}
+
+.overline {
+    margin: 0 0 2px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--green-300);
 }
 
 h1 {
-    text-align: center;
+    margin: 0 0 6px;
+    font-size: clamp(2.4rem, 7vw, 3.6rem);
+    font-weight: 800;
+    letter-spacing: 2px;
+    background: linear-gradient(90deg, #d1fae5, var(--green-300) 45%, var(--green-400));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
 }
 
+.tagline {
+    margin: 0 0 28px;
+    font-size: 0.9rem;
+    color: var(--ink-dim);
+}
 
-/* styles.css */
-
+/* ============================================================
+   Session grid — 2 columns, collapses to 1 on small screens
+   ============================================================ */
 .subsection-container {
-    display: flex;
-    flex-direction: column;
-    align-items: center; /* Align items horizontally */
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+    gap: 18px;
 }
 
+/* ============================================================
+   Green session buttons (replaces the old image buttons)
+   ============================================================ */
 .subsection-btn {
-    margin-bottom: 20px; /* Increase the space between subsection buttons */
-  padding: 12px 20px; /* Keep padding unchanged */
-    border: 4px solid #ccc;
-    border-radius: 10px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    width: 100%;
+    padding: 20px 20px;
+    overflow: hidden;
+    text-align: left;
+    text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
+    font: inherit;
+    color: #f0fff8;               /* also overrides default visited-link purple */
     cursor: pointer;
-    background-color: #1bfa02;
-  width: 200px; /* Change the width of the subsection buttons */
-    /* Adjust other styles as needed */
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: var(--radius-md);
+    background: linear-gradient(135deg,
+        var(--green-400) 0%, var(--green-600) 55%, var(--green-700) 100%);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.35),
+        inset 0 -8px 16px rgba(4, 78, 59, 0.35),
+        0 10px 24px rgba(2, 44, 32, 0.45);
+    transition: transform var(--speed) var(--ease),
+                box-shadow var(--speed) var(--ease),
+                filter     var(--speed) var(--ease);
+    animation: fade-up 0.55s var(--ease) both;
+}
+
+/* Staggered entrance */
+.subsection-btn:nth-child(1) { animation-delay: 0.08s; }
+.subsection-btn:nth-child(2) { animation-delay: 0.18s; }
+.subsection-btn:nth-child(3) { animation-delay: 0.28s; }
+.subsection-btn:nth-child(4) { animation-delay: 0.38s; }
+
+/* Glossy light sweep on hover */
+.subsection-btn::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: -70%;
+    width: 45%;
+    transform: skewX(-20deg);
+    background: linear-gradient(105deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+    transition: left 0.6s var(--ease);
+    pointer-events: none;
 }
 
 .subsection-btn:hover {
-    background-color: #dae3da;
+    transform: translateY(-4px);
+    filter: saturate(1.15) brightness(1.06);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.4),
+        inset 0 -8px 16px rgba(4, 78, 59, 0.3),
+        0 16px 34px rgba(2, 44, 32, 0.55),
+        0 0 0 1px rgba(110, 231, 183, 0.35),
+        0 0 28px rgba(52, 211, 153, 0.35);
 }
 
-.subsection-img {
-    margin-right: 0px; /* Adjust this value as needed to increase or decrease the space */
-   margin-bottom: 20px; /* Increase the space between subsection buttons */
-  width: 260px; /* Change the width of the subsection buttons */
+.subsection-btn:hover::before { left: 130%; }
+
+.subsection-btn:active { transform: translateY(-1px) scale(0.985); }
+
+.subsection-btn:focus-visible {
+    outline: 3px solid var(--green-300);
+    outline-offset: 3px;
+}
+
+/* Session number chip */
+.btn-num {
+    flex: 0 0 auto;
+    display: grid;
+    place-items: center;
+    width: 50px;
+    height: 50px;
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: #eafff5;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.30);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    text-shadow: 0 1px 2px rgba(4, 78, 59, 0.4);
+}
+
+/* Labels */
+.btn-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+.btn-title {
+    font-weight: 600;
+    font-size: 1.08rem;
+    letter-spacing: 0.2px;
+    text-shadow: 0 1px 2px rgba(4, 78, 59, 0.4);
+}
+.btn-sub {
+    font-size: 0.78rem;
+    color: rgba(236, 253, 245, 0.82);
+}
+
+/* Sliding arrow */
+.btn-arrow {
+    margin-left: auto;
+    display: grid;
+    place-items: center;
+    opacity: 0.65;
+    transition: transform var(--speed) var(--ease), opacity var(--speed) var(--ease);
+}
+.btn-arrow svg { width: 18px; height: 18px; }
+.subsection-btn:hover .btn-arrow { transform: translateX(5px); opacity: 1; }
+
+/* ============================================================
+   Back link + footer
+   ============================================================ */
+.back-link {
+    display: inline-block;
+    margin-top: 26px;
+    padding: 9px 20px;
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--green-300);
+    text-decoration: none;
+    border: 1px solid rgba(110, 231, 183, 0.4);
+    border-radius: 999px;
+    background: rgba(16, 185, 129, 0.08);
+    transition: background var(--speed) var(--ease),
+                color var(--speed) var(--ease),
+                transform var(--speed) var(--ease);
+}
+.back-link:hover {
+    background: rgba(16, 185, 129, 0.22);
+    color: #eafff5;
+    transform: translateY(-2px);
+}
+.back-link:focus-visible {
+    outline: 3px solid var(--green-300);
+    outline-offset: 3px;
+}
+
+.app-footer {
+    margin-top: 18px;
+    font-size: 0.78rem;
+    letter-spacing: 0.4px;
+    color: var(--ink-dim);
+}
+
+/* ============================================================
+   Animations
+   ============================================================ */
+@keyframes fade-up {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes breathe {
+    0%, 100% { box-shadow: 0 0 0 6px rgba(16, 185, 129, 0.16), 0 12px 26px rgba(2, 44, 32, 0.5); }
+    50%      { box-shadow: 0 0 0 13px rgba(16, 185, 129, 0.05), 0 12px 26px rgba(2, 44, 32, 0.5); }
+}
+
+/* ============================================================
+   Responsive + accessibility
+   ============================================================ */
+@media (max-width: 560px) {
+    body { background-attachment: scroll; } /* fixed backgrounds are janky on mobile */
+    .container { margin: 16px; padding: 26px 18px 20px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+    }
 }
